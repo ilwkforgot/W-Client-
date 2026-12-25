@@ -23,6 +23,13 @@ public final class Features {
             return;
         }
 
+        if (Module.COORD_SNAPPER.on) { // one click copies, then switches off
+            String pos = p.getBlockX() + " " + p.getBlockY() + " " + p.getBlockZ();
+            mc.keyboard.setClipboard(pos);
+            p.sendMessage(net.minecraft.text.Text.literal("Copied " + pos), true);
+            Module.COORD_SNAPPER.on = false;
+        }
+
         // Keys held by the mod are released once when the module turns off.
         if (Module.TOGGLE_SPRINT.active(mc)) { mc.options.sprintKey.setPressed(true); sprintHeld = true; }
         else if (sprintHeld) { mc.options.sprintKey.setPressed(false); sprintHeld = false; }

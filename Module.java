@@ -9,17 +9,22 @@ public enum Module {
     TOGGLE_SPRINT("Toggle Sprint", "Movement", true),
     AUTO_WALK("Auto Walk", "Movement"),
 
+    CROSSHAIR("Crosshair", "Visual", true),
     ZOOM("Zoom", "Visual", true),
     FULLBRIGHT("Fullbright", "Visual", true),
     CUSTOM_FOV("Custom FOV", "Visual", true),
     ITEM_OUTLINER("Item Outliner", "Visual"),
 
+    WEATHER_NOTIFIER("Weather Notifier", "World", true),
+    HOLE_ESP("HoleESP", "World"),
+    SPAWNER_BEAM("SpawnerBeam", "World"),
     PLAYER_ESP("PlayerESP", "World"),
     MOB_ESP("MobESP", "World"),
     BLOCK_ESP("BlockESP", "World"),
     STORAGE_ESP("StorageESP", "World"),
 
     AUTO_TOOL("Auto Tool", "Utility"),
+    COORD_SNAPPER("Coord Snapper", "Utility", true),
 
     AIR_JUMP("Air Jump", "Anti-Cheat Off"),
     HIGH_JUMP("High Jump", "Anti-Cheat Off"),

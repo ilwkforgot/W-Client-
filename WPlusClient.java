@@ -33,14 +33,23 @@ public class WPlusClient implements ClientModInitializer {
         });
 
         HudElementRegistry.addLast(Identifier.of("wplusclient", "hud"), (ctx, tickCounter) -> {
-            if (!showHud) return;
             var mc = net.minecraft.client.MinecraftClient.getInstance();
+            if (Module.CROSSHAIR.on) {
+                int cx = ctx.getScaledWindowWidth() / 2, cy = ctx.getScaledWindowHeight() / 2;
+                ctx.fill(cx - 6, cy, cx + 7, cy + 1, 0xFFC08CFF);
+                ctx.fill(cx, cy - 6, cx + 1, cy + 7, 0xFFC08CFF);
+            }
+            if (!showHud) return;
             WPlusClient.drawLogo(ctx, mc.textRenderer, 4, 4);
             int y = 18;
             for (Module m : Module.values()) {
                 if (!m.active(mc)) continue;
                 ctx.drawTextWithShadow(mc.textRenderer, m.label, 4, y, 0xFFC08CFF);
                 y += 10;
+            }
+            if (Module.WEATHER_NOTIFIER.on && mc.world != null) {
+                String sky = mc.world.isThundering() ? "Thunder" : mc.world.isRaining() ? "Rain" : "Clear";
+                ctx.drawTextWithShadow(mc.textRenderer, "Weather: " + sky, 4, y, 0xFFFFFFFF);
             }
         });
 
